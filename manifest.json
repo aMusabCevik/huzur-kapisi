@@ -1,11 +1,11 @@
 {
-    "name": "kuran_uygulamasi",
-    "short_name": "kuran_uygulamasi",
+    "name": "Huzur Kapısı",
+    "short_name": "Huzur Kapısı",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0B3243",
+    "theme_color": "#0B3243",
+    "description": "Kur'an-ı Kerim: Arapça metin, mealler, tefsir ve kelime kelime takipli dinleme.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
