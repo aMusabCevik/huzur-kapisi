@@ -55,3 +55,8 @@ Aşağıdaki mealler fawazahmed0/quran-api (https://github.com/fawazahmed0/quran
 ## Tefsir
 - **Muhtasar Tefsiri (Türkçe)** — el-Muhtasar fi Tefsîri'l-Kur'âni'l-Kerîm, Türkçe çevirisi. Kaynak: QuranEnc.com (https://quranenc.com/tr/browse/turkish_mokhtasar), sürüm v1.0.0-csv.1. Metin değiştirilmeden kullanılmıştır.
 - **Sa'dî Tefsiri (Türkçe)** — Abdurrahman es-Sa'dî, Teysîru'l-Kerîmi'r-Rahmân. Türkçe metin: Quranic Universal Library (https://qul.tarteel.ai/resources/tafsir/484), spa5k/tafsir_api v1.2.3 üzerinden. Çevirmen kaynakta belirtilmemiştir; telif hakları sahiplerine aittir.
+
+## Kelime anlamları
+- **Türkçe kelime meali** — quran.com (Quran Foundation) kelime kelime Türkçe karşılıkları, api.quran.com v4 üzerinden. Telif hakları çevirmenlerine aittir.
+- **Türkçesi olmayan kelimeler:** quran.com'da yaklaşık 6.900 kelimenin Türkçe karşılığı yoktur (yalnızca İngilizce). Bunlardan 6.506'sına aynı sözlük biçiminin Kur'an'daki en sık Türkçe karşılığı konmuş, kalan 385'i İngilizce karşılıklarından Türkçeye çevrilmiştir (`tool/tr_overrides.json`). Uygulamada bu kelimelerin altında "Yaklaşık karşılık" notu görünür.
+- **Kök ve sözlük biçimi** — Quranic Arabic Corpus v0.4, Kais Dukes, Leeds Üniversitesi (https://corpus.quran.com), GNU General Public License. Arap harfli düzeltilmiş sürüm: mustafa0x/quran-morphology (https://github.com/mustafa0x/quran-morphology). Veriler uygulamadaki kelime bölünmesine eşlenmiştir (`tool/build_words.py`).
