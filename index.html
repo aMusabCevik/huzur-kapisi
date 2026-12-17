@@ -53,6 +53,64 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js" async></script>
+  <!-- Giriş şifresi: doğru girilince bu cihazda hatırlanır. -->
+  <div id="hk-gate" style="display:none">
+    <form id="hk-form" autocomplete="off">
+      <img src="icons/Icon-192.png" alt="" width="96" height="96">
+      <h1>Huzur Kapısı</h1>
+      <p>Devam etmek için şifreyi girin</p>
+      <input id="hk-pass" type="password" inputmode="text" placeholder="Şifre" autofocus>
+      <button type="submit">Giriş</button>
+      <div id="hk-err"></div>
+    </form>
+  </div>
+  <style>
+    #hk-gate{position:fixed;inset:0;background:#0B3243;display:flex;align-items:center;justify-content:center;font-family:-apple-system,system-ui,Roboto,sans-serif;z-index:9}
+    #hk-form{width:min(320px,86vw);text-align:center;color:#F3E3B5}
+    #hk-form img{border-radius:22px}
+    #hk-form h1{font-size:26px;margin:14px 0 4px}
+    #hk-form p{margin:0 0 18px;opacity:.85}
+    #hk-pass{font-family:inherit;width:100%;box-sizing:border-box;font-size:18px;padding:12px 14px;border-radius:12px;border:1px solid #C9962E;background:#fff;color:#111}
+    #hk-form button{font-family:inherit;margin-top:12px;width:100%;font-size:18px;padding:12px;border:0;border-radius:12px;background:#C9962E;color:#0B3243;font-weight:700}
+    #hk-err{min-height:22px;margin-top:10px;color:#FFB4A8}
+  </style>
+  <script>
+    (function () {
+      var KEY = 'hk_gate';
+      var HASH = '6b8af4ea99061ce99a843028bf064dc329d90b563e10a031d3eaeace33d220ec';
+      function start() {
+        var g = document.getElementById('hk-gate');
+        if (g) g.remove();
+        var s = document.createElement('script');
+        s.src = 'flutter_bootstrap.js';
+        s.async = true;
+        document.body.appendChild(s);
+      }
+      function sha256(text) {
+        return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
+          .then(function (b) {
+            return Array.from(new Uint8Array(b)).map(function (x) {
+              return x.toString(16).padStart(2, '0');
+            }).join('');
+          });
+      }
+      var saved = null;
+      try { saved = localStorage.getItem(KEY); } catch (e) {}
+      if (saved === HASH) { start(); return; }
+      document.getElementById('hk-gate').style.display = 'flex';
+      document.getElementById('hk-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var v = document.getElementById('hk-pass').value.trim().toLocaleLowerCase('tr');
+        sha256(v).then(function (h) {
+          if (h === HASH) {
+            try { localStorage.setItem(KEY, h); } catch (e) {}
+            start();
+          } else {
+            document.getElementById('hk-err').textContent = 'Şifre yanlış';
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
