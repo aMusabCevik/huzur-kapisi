@@ -32,6 +32,17 @@
 
   <title>Huzur Kapısı</title>
   <link rel="manifest" href="manifest.json">
+  <script>
+    // Huzur Kapısı: Safari'de ses kütüphanesi konumu güncellemeyi
+    // bırakabildiği için uygulama konumu doğrudan ses öğesinden okur.
+    (function () {
+      var P = HTMLMediaElement.prototype;
+      ['play', 'load'].forEach(function (m) {
+        var f = P[m];
+        P[m] = function () { window.__huzurAudio = this; return f.apply(this, arguments); };
+      });
+    })();
+  </script>
 </head>
 <body>
   <!--
