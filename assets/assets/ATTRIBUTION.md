@@ -60,3 +60,10 @@ Aşağıdaki mealler fawazahmed0/quran-api (https://github.com/fawazahmed0/quran
 - **Türkçe kelime meali** — quran.com (Quran Foundation) kelime kelime Türkçe karşılıkları, api.quran.com v4 üzerinden. Telif hakları çevirmenlerine aittir.
 - **Türkçesi olmayan kelimeler:** quran.com'da yaklaşık 6.900 kelimenin Türkçe karşılığı yoktur (yalnızca İngilizce). Bunlardan 6.506'sına aynı sözlük biçiminin Kur'an'daki en sık Türkçe karşılığı konmuş, kalan 385'i İngilizce karşılıklarından Türkçeye çevrilmiştir (`tool/tr_overrides.json`). Uygulamada bu kelimelerin altında "Yaklaşık karşılık" notu görünür.
 - **Kök ve sözlük biçimi** — Quranic Arabic Corpus v0.4, Kais Dukes, Leeds Üniversitesi (https://corpus.quran.com), GNU General Public License. Arap harfli düzeltilmiş sürüm: mustafa0x/quran-morphology (https://github.com/mustafa0x/quran-morphology). Veriler uygulamadaki kelime bölünmesine eşlenmiştir (`tool/build_words.py`).
+
+## Ezan sesi
+- **Adhan in Istanbul** — Viceskeeni2, Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Adhan_in_Istanbul.webm). **Lisans:** CC0 1.0 (Kamu malı). Videodan yalnızca ses alınmış, tek kanala çevrilmiş, ses düzeyi dengelenmiş ve başına/sonuna kısa geçiş eklenmiştir. Android'de ezan bildirimi sesi olarak kullanılır.
+- **The Adhan - Muslim Call to Prayer** — okuyan Aaqib Azeez, yükleyen Atcovi, Wikimedia Commons (https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3). **Lisans:** CC0 1.0 (Kamu malı). Kayıttan yalnızca "Hayye ale's-salâh" (iki kez) bölümü (47,55–59,15 sn) kesilmiş, tek kanala çevrilmiş, ses düzeyi dengelenmiş ve kısa geçiş eklenmiştir. Android'de varsayılan kısa ezan bildirimi sesi olarak kullanılır.
+
+## İlçe koordinatları (Konumumu bul)
+- **Türkiye İl & İlçe Koordinat Veritabanı** — Abdurrahman Ebrar Koçak, https://github.com/AEKHer/il-ilce-koordinat, MIT Lisansı. Koordinatlar OpenStreetMap Nominatim servisinden elde edilmiştir (© OpenStreetMap katkıcıları, ODbL). Uygulamada 973 ilçenin koordinatı, telefon konumuna en yakın ilçeyi bulmak için kullanılır (`assets/prayer/ilce_coords.json`).
